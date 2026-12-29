@@ -161,5 +161,8 @@ The live version of Medicine Identifier will be available here:
 ## 📸 Screenshots
 
 ![1](Photos/Laptop_1.jpeg)
+![2](Photos/Laptop_2.jpeg)
+![3](Photos/Mobile_1.jpeg)
+![4](Photos/Mobile_2.jpeg)
 
 
