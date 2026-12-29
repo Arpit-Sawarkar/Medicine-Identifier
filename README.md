@@ -1,5 +1,5 @@
 <h1>
-  <img src="Source_Code/static/favicon.svg" width="35" height="35" alt="Logo">
+  <img src="Source_Code/static/favicon.svg" width="35" height="35" alt="Logo" style="vertical-align: middle; margin-top: 5px;">
   Medicine Identifier
 </h1>
 
