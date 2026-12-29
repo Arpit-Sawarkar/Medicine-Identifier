@@ -1,4 +1,4 @@
-# Medicine-Identifier
+# ![Logo](Source_Code/static/favicon.svg) Medicine Identifier
 
 Medicine Identifier is a web-based application developed using Python Flask, MySQL, HTML, CSS, and JavaScript. It helps users search and identify medicines, access medicine details, and get AI-powered assistance.
 
