@@ -18,6 +18,7 @@ The application also integrates AI-powered assistance, multilingual support, use
 | Backend Framework | Flask |
 | Frontend Technologies | HTML5, CSS3, JavaScript |
 | Database | MySQL, SQLite |
+| API Integration |	Medicine Information APIs |
 | AI Integration | Google Gemini API |
 | Image Text Recognition | Gemini Vision |
 | Development IDE | PyCharm |
