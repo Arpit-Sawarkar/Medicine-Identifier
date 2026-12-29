@@ -164,7 +164,7 @@ CREATE DATABASE medicine_identifier;
 The live version of Medicine Identifier will be available here:
 
 <img src="Source_Code/static/favicon.svg" 
-  width="26" height="26" alt="Logo" align="absmiddle">
+  width="24" height="24" alt="Logo" align="absmiddle">
 <a href="#" style="font-size: 24px;">Visit Medicine Identifier</a>
 
 ## 📸 Application Screenshots
