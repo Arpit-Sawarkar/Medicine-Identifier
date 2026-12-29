@@ -94,4 +94,40 @@ Medicine-Identifier/
         ├── signup.html
         └── verify_otp.html
 ```
+## ⚙️ Installation & Setup
+
+Follow these steps to set up the project on your local system.
+
+**1. Clone the Repository**
+```bash
+git clone https://github.com/Arpit-Sawarkar/Medicine-Identifier.git
+```
+**2. Navigate to the Source Code Directory**
+```bash
+cd Medicine-Identifier/Source_Code
+```
+**3. Create a Virtual Environment**
+```bash
+python -m venv .venv
+```
+**4. Activate the Virtual Environment**
+For Windows:
+```bash
+.venv\Scripts\activate
+```
+**5. Install Required Dependencies**
+```bash
+pip install -r requirements.txt
+```
+**6. Configure Environment Variables**
+Create a `.env` file in the `Source_Code` directory and add the required application configuration and API credentials.
+**7. Run the Application**
+```bash
+python app.py
+```
+Open the following URL in your browser:
+```text
+http://127.0.0.1:5000/
+```
+
 
