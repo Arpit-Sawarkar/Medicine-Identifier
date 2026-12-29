@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search History | Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>[hidden] { display: none !important; }</style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>✚</h1>
+            <h2>Medicine <br><em>Identifier</em></h2>
+            <p>Scan • Search • Know</p>
+        </div>
+        <nav class="navigation">
+    <a href="/"><span>🏠</span> Home</a>
+    <a href="/history" class="active"><span>🕘</span> <b class="d-only">Search </b>History</a>
+    <a href="/profile"><span>👤</span> Profile</a>
+    <a href="/about"><span>ℹ️</span> About</a>
+</nav>
+        <div class="sidebar-footer">
+            <div class="health-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 85 C40 75 10 53 10 32 C10 8 40 5 50 28 C60 5 90 8 90 32 C90 53 60 75 50 85Z" fill="#d9f0ff"/>
+                    <path d="M15 48 H35 L44 32 L55 65 L65 45 H85" stroke="#0756b5" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p>Your Health<br>Our Priority</p>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="user-profile">👤 {{ session.get('user_name') }}</div>
+        </header>
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <h1>Welcome Back!</h1>
+                <h2>Search History</h2>
+                <p>View your medicine and AI assistant history.</p>
+            </div>
+            <div class="banner-icon"><h1>◷</h1></div>
+        </section>
+        <!-- TABS -->
+        <div style="display:flex;gap:10px;margin:16px 0;">
+            <button type="button" class="history-button" onclick="showTab('medTab')">
+                💊 Medicine History
+            </button>
+            <button type="button" class="history-button" onclick="showTab('aiTab')">
+                🤖 AI Assistant History
+            </button>
+        </div>
+        <!-- MEDICINE HISTORY -->
+        <section class="medicine-card history-card" id="medTab">
+<h2 class="history-title">◷ Your Recent Searches
+    <button type="button" class="clear-btn" onclick="removeHistory(this, 'search', true)">Clear All</button></h2>            {% if history_records %}
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Medicine Name</th>
+                            <th>Type</th>
+                            <th>Search Date</th>
+                            <th>Search Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in history_records %}
+                        <tr>
+                            <td>💊 {{ record[0] }}</td>
+                            <td>{{ record[3] }}</td>
+                            <td>{{ record[1] }}</td>
+                            <td>{{ record[2] }}</td>
+                            <td><button type="button" data-name="{{ record[0] }}" data-date="{{ record[1] }}" data-time="{{ record[2] }}" onclick="removeHistory(this, 'search')">🗑️</button></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="history-empty">
+                <h1>◷</h1>
+                <h3>No Search History Found</h3>
+                <p>Your searched medicines will appear here.</p>
+                <a href="/" class="history-button">🔍 Search Medicine</a>
+            </div>
+            {% endif %}
+        </section>
+        <!-- AI ASSISTANT HISTORY -->
+        <section class="medicine-card history-card" id="aiTab" hidden>
+            <h2 class="history-title">🤖 AI Assistant History
+    <button type="button" class="clear-btn" onclick="removeHistory(this, 'ai', true)">Clear All</button></h2>
+            {% for chat in ai_records %}
+            <details style="padding:12px 0;border-bottom:1px solid #e3ebf5;">
+                <summary>
+                    <strong>{{ chat[0] }}</strong>
+                    <small>({{ chat[2] }}, {{ chat[3] }})</small>
+                </summary>
+                <p style="white-space:pre-wrap;">{{ chat[1]|replace('**', '')|replace('[MED] ', '') }}</p>
+            <button type="button" data-name="{{ chat[0] }}" data-date="{{ chat[2] }}"
+                    data-time="{{ chat[3] }}" onclick="removeHistory(this, 'ai')">🗑️ Delete</button>
+            </details>
+            {% else %}
+            <p>No AI chat history yet.</p>
+            {% endfor %}
+        </section>
+    </main>
+</div>
+<script>
+function showTab(id) {
+    document.getElementById("medTab").hidden = id !== "medTab";
+    document.getElementById("aiTab").hidden = id !== "aiTab";
+}
+async function removeHistory(button, kind, all = false) {
+    if (!confirm(all ? "Delete all history?" : "Delete this entry?")) return;
+    const response = await fetch("/delete-history", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, all, ...button.dataset })
+    });
+    const data = await response.json();
+    if (!data.success) return alert("Could not delete. Try again.");
+    if (all) location.reload();
+    else button.closest(kind === "ai" ? "details" : "tr").remove();
+}
+</script>
+<script src="{{ url_for('static', filename='js/back.js') }}"></script>
+</body>
+</html>

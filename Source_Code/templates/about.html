@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>✚</h1>
+            <h2>Medicine <br><em>Identifier</em></h2>
+            <p>Scan • Search • Know</p>
+        </div>
+       <nav class="navigation">
+    <a href="/"><span>🏠</span> Home</a>
+    <a href="/history"><span>🕘</span> <b class="d-only">Search </b>History</a>
+    <a href="/profile"><span>👤</span> Profile</a>
+    <a href="/about" class="active"><span>ℹ️</span> About</a>
+       </nav>
+        <div class="sidebar-footer">
+            <div class="health-icon">
+                <svg viewBox="0 0 100 100"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 85 C40 75 10 53 10 32 C10 8 40 5 50 28 C60 5 90 8 90 32 C90 53 60 75 50 85Z"fill="#d9f0ff"/>
+                    <path d="M15 48 H35 L44 32 L55 65 L65 45 H85" stroke="#0756b5" stroke-width="5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p>Your Health<br>Our Priority</p>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="user-profile">
+                👤 {{ session.get('user_name') }}
+            </div>
+        </header>
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <h1>About Us</h1>
+                <h2>Medicine Identifier</h2>
+                <p>Learn more about our project and its purpose.</p>
+            </div>
+            <div class="banner-icon">
+                <h1>ⓘ</h1>
+            </div>
+        </section>
+        <!-- Project Introduction -->
+        <section class="medicine-card about-card">
+            <h2>✚ About Medicine Identifier</h2>
+            <p>
+                Medicine Identifier is a web-based application
+                designed to help users search and understand
+                medicine-related information.
+            </p>
+            <p>
+                Our goal is to make medicine information easier
+                to access through a simple and user-friendly platform.
+            </p>
+        </section>
+        <!-- Key Features -->
+        <section class="medicine-card about-card">
+            <h2>⭐ Key Features</h2>
+            <ul>
+                <li>Medicine Search</li>
+                <li>Search History</li>
+                <li>Medicine Image Upload</li>
+                <li>AI Health Assistant</li>
+                <li>Multi-language Support</li>
+                <li>User Profile Management</li>
+            </ul>
+        </section>
+        <!-- Technologies -->
+        <section class="medicine-card about-card">
+            <h2>💻 Technologies Used</h2>
+            <ul>
+                <li>Python</li>
+                <li>Flask Framework</li>
+                <li>MySQL</li>
+                <li>SQLite</li>
+                <li>HTML and CSS</li>
+                <li>JavaScript</li>
+                <li>Google Gemini API (AI details, photo reading and translation)</li>
+                <li>Pandas (dataset preparation)</li>
+                <li>Indian Medicine Dataset (Kaggle)</li>
+            </ul>
+        </section>
+        <!-- Developer Information -->
+        <section class="medicine-card about-card">
+            <h2>👨‍💻 Developed By</h2>
+            <p><strong>Team :</strong> MediTech Innovators</p>
+            <p><strong>Program :</strong> Master of Computer Applications (MCA), OCIM Nagpur</p>
+            <p><strong>Project :</strong> Medicine Identifier</p>
+        </section>
+        <!-- Disclaimer -->
+        <section class="medicine-card about-card">
+            <h2>⚠️ Disclaimer</h2>
+            <p>
+                This application is developed for informational
+                and educational purposes only. It does not replace
+                professional medical advice, diagnosis, or treatment.
+            </p>
+            <p>
+                Always consult a qualified healthcare professional
+                before making medical decisions.
+            </p>
+        </section>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/back.js') }}"></script>
+</body>
+</html>

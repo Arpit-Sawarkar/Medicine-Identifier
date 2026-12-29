@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+    // Phone with "Desktop site" on: use a laptop-width page
+    if (navigator.maxTouchPoints > 0 &&
+        !/Android|iPhone|Mobile/i.test(navigator.userAgent)) {
+        document.querySelector('meta[name="viewport"]')
+            .setAttribute("content", "width=1400");
+    }
+</script>
+    <title>Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet"
+         href="{{ url_for('static', filename='css/style.css') }}?v=16">
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <!-- LOGO -->
+        <div class="logo">
+            <h1>✚</h1>
+            <h2>Medicine Identifier</h2>
+            <p>Scan • Search • Know</p>
+        </div>
+        <!-- NAVIGATION -->
+<nav class="navigation">
+    <a href="/" class="active"><span>🏠</span> Home</a>
+    <a href="{{ url_for('history') }}"><span>🕘</span> <b class="d-only">Search </b>History</a>
+    {% if session.get('user_id') %}
+        <a href="/profile"><span>👤</span> Profile</a>
+    {% else %}
+        <a href="/login"><span>👤</span> Login</a>
+    {% endif %}
+    <a href="{{ url_for('about') }}"><span>ℹ️</span> About</a>
+</nav>
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-footer">
+            <div class="health-icon">
+                <svg viewBox="0 0 100 100"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M50 85 C40 75 10 53 10 32 C10 8 40 5 50 28 C60 5 90 8 90 32 C90 53 60 75 50 85Z"  fill="#d9f0ff"/>
+                    <path
+                        d="M15 48 H35 L44 32 L55 65 L65 45 H85"
+                        stroke="#0756b5"
+                        stroke-width="5"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p>
+                Your Health<br>
+                Our Priority
+            </p>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOP BAR -->
+        <header class="topbar">
+            <div class="greeting">
+    <span id="greet">Hello</span>{% if session.get('user_id') %}, {{ session.get('user_name').split()[0] }}{% endif %} 👋
+</div>
+<script>
+    const h = new Date().getHours();
+    document.getElementById("greet").textContent =
+        h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";
+</script>
+            <div class="user-profile">
+                <span>🔔</span>
+                {% if session.get('user_id') %}
+                    <div class="profile-dropdown">
+                        <a href="/profile" class="profile-link">
+                            👤 {{ session.get('user_name') }} &nbsp;⌄
+                        </a>
+                        <div class="dropdown-menu">
+                            <a href="/profile">My Profile</a>
+                            <a href="/logout">Logout</a>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="/login" class="profile-link">
+                        Login
+                    </a>
+                {% endif %}
+            </div>
+        </header>
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <h3 class="m-only" id="greetM"></h3>
+                <script>
+                    const hr = new Date().getHours();
+                    document.getElementById("greetM").textContent =
+                    (hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening") + "!";
+                </script>
+                <img class="m-only art" src="{{ url_for('static', filename='uploads/banner.png') }}" alt="" onerror="this.remove()">
+                <h1>Welcome to</h1>
+                <h2>Medicine <br><em>Identifier</em></h2>
+               <i class="m-only bell" style="right:7px;">🔔</i>
+                <p>
+                    Find medicine details, check information,
+                    and get health advice — all in one place!
+                </p>
+            </div>
+            <!-- STETHOSCOPE LOGO -->
+            <div class="banner-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <path
+                        d="M25 12 V35 C25 55 55 55 55 35 V12"
+                        stroke="#0756b5"
+                        stroke-width="7"
+                        stroke-linecap="round"/>
+                    <path
+                        d="M25 12 H18
+                           M55 12 H62"
+                        stroke="#0756b5"
+                        stroke-width="7"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M40 55 V65
+                           C40 82 75 82 75 65 V58"
+                        stroke="#0756b5"
+                        stroke-width="7"
+                        stroke-linecap="round"/>
+
+                    <circle
+                        cx="75"
+                        cy="52"
+                        r="10"
+                        stroke="#0756b5"
+                        stroke-width="6"/>
+                </svg>
+            </div>
+        </section>
+        <!-- DASHBOARD CONTENT -->
+        <div class="content-grid">
+            <div class="left-content">
+<!-- MEDICINE SEARCH -->
+<section class="search-card">
+    <h2>🔍 Search Medicine</h2>
+    <form action="{{ url_for('medicine_search') }}"
+          method="POST">
+                <div class="search-box">
+            <input
+                type="text"
+                name="medicine_name"
+                id="medicineSearch"
+                list="medicineList"
+                autocomplete="off"
+                placeholder="Enter medicine name (e.g. Paracetamol)..."
+                value="{{ searched_name or '' }}"
+                required>
+            <datalist id="medicineList"></datalist>
+            <button type="submit">
+                🔍 Search
+            </button>
+        </div>
+    </form>
+    <div class="or-divider">
+        OR
+    </div>
+    <!-- IMAGE UPLOAD -->
+<form action="{{ url_for('upload_medicine_image') }}"
+      method="POST"
+      enctype="multipart/form-data">
+    <label class="upload-box" id="uploadBox" style="display:block;cursor:pointer;">
+    <h1>☁️</h1>
+    <h3>Upload Medicine Photo</h3>
+    <p id="fileText">Drag & drop an image or click to upload</p>
+    <small>Supports: JPG, PNG, WEBP</small>
+    <input type="file" name="medicine_image" id="medicineImage"
+           accept="image/*" hidden>
+    <br>
+        <button type="button" onclick="takePhoto()">📷 Take Photo</button>
+    <button type="submit">Upload Image</button>
+</label>
+</form>
+{% if ocr_text %}
+    <div class="medicine-placeholder">
+        <h3>Extracted Text</h3>
+        <p>{{ ocr_text }}</p>
+    </div>
+{% endif %}
+{% if ocr_error %}
+    <p class="error-message">{{ ocr_error }}</p>
+{% endif %}
+</section>
+<!-- MEDICINE DETAILS -->
+<section class="medicine-card">
+    <h2>💊 Medicine Details</h2>
+    {% if medicine_result %}
+        {% if medicine_result.success %}
+           {% if medicine_result.choose or (medicine_result.medicines and medicine_result.medicines|length > 1) %}
+                <!-- MATCHING MEDICINES -->
+                <div class="detail-section">
+                    <h4>Matching Medicines</h4>
+                    {% if medicine_result.note %}<p><strong>{{ medicine_result.note }}</strong></p>{% endif %}
+                    <p>Please select the correct medicine:</p>
+                    {% for medicine in medicine_result.medicines %}
+                        <form action="{{ url_for('select_medicine') }}"
+                              method="POST"
+                              class="medicine-option-form">
+                            <input
+                                type="hidden"
+                                name="medicine_name"
+                                value="{{ medicine.name }}">
+                            <button type="submit" class="medicine-option">
+                                <strong>{{ medicine.name }}</strong>
+                                <span>{{ medicine.generic_name }}</span>
+                                <small>{{ medicine.manufacturer }}</small>
+                            </button>
+                        </form>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- SINGLE MEDICINE DETAILS -->
+                <div class="medicine-info">
+                    <!-- MEDICINE HEADER -->
+                    <div class="medicine-heading">
+                        {% set icons = {
+    'Tablet': 'tablet', 'Capsule': 'capsule', 'Syrup': 'syrup', 'Suspension': 'syrup', 'Cream': 'cream', 'Ointment': 'cream', 'Gel': 'cream', 'Lotion': 'cream',
+    'Injection': 'injection', 'Drops': 'drops' } %}
+{% set icon = icons.get(medicine_result.dosage_form, 'default') %}
+{% set size = 120 if icon in ['drops', 'injection', 'cream', 'default'] else 90 %}
+<img src="{{ url_for('static', filename='forms/' ~ icon ~ '.png') }}"
+     alt="{{ medicine_result.dosage_form }}"
+     style="width:{{ size }}px;height:{{ size }}px;object-fit:contain;flex-shrink:0;">
+                        <div>
+                            <h3>{{ medicine_result.name }}</h3>
+                            <p>{{ medicine_result.manufacturer }}</p>
+                        </div>
+                    </div>
+                     <!-- BASIC INFORMATION -->
+                    {% set r = medicine_result %}
+                    {% if not r.uses %}
+<p>Additional details could not be loaded. Please search again after some time.</p>
+                    {% endif %}
+                    {% for title, value in [('Active Ingredients', r.generic_name),
+                    ('Medicine Type', r.category),
+                    ('Listed Price', r.price),
+                    ('Medical Uses', r.uses),
+                    ('Who Can Use?', r.who_can_use),
+                    ('Who Should Avoid?', r.who_should_avoid),
+                    ('When to Take?', r.when_to_take),
+                    ('Safety Tips', r.precautions),
+                    ('Pregnancy & Feeding Safety', r.pregnancy_breastfeeding),
+                    ('How to Store', r.storage),
+                    ('Warnings', r.important_warnings)
+                    ] if value and value != "Not available" %}
+                        <div class="detail-section">
+                            <h4>{{ title }}</h4>
+                            <p>{{ value }}</p>
+                        </div>
+                    {% endfor %}
+                    {% if r.side_effects and r.side_effects != "Not available" %}
+                        <div class="detail-section">
+                            <h4>Side Effects</h4>
+                            <ul>{% for effect in r.side_effects %}<li>{{ effect }}</li>{% endfor %}</ul>
+                        </div>
+                    {% endif %}
+<p><small>Some information, such as uses and warnings, is AI-generated. Please confirm it with a doctor or pharmacist.</small></p>
+                    <!-- MEDICAL DISCLAIMER -->
+                    <div class="medical-disclaimer">
+                        <strong>Medical Disclaimer:</strong>
+                        This information is for educational purposes only.
+                        Always consult a doctor or pharmacist before using
+                        any medicine.
+                    </div>
+                </div>
+            {% endif %}
+        {% else %}
+            <!-- MEDICINE NOT FOUND -->
+            <div class="medicine-placeholder">
+                <h3>Medicine Not Found</h3>
+                <p>{{ medicine_result.message }}</p>
+            </div>
+        {% endif %}
+    {% else %}
+        <!-- INITIAL PLACEHOLDER -->
+        <div class="medicine-placeholder">
+            <h3>Search a medicine to see its details</h3>
+            <p>Medicine information will appear here after your search.</p>
+        </div>
+    {% endif %}
+</section>
+</div>
+<!-- AI HEALTH ASSISTANT -->
+<section class="assistant-card">
+    <div class="assistant-header">
+        <h2>🤖 AI Health Assistant</h2>
+        <span>● Online</span>
+    </div>
+    <div class="chat-content" id="chatMessages">
+        <div class="bot-message">
+            Hello! 👋<br>
+            How can I help you today?
+        </div>
+        <div class="suggestions">
+            <button type="button" onclick="sendSuggestion('Tell me about this medicine')">
+                Tell me about this medicine
+            </button>
+            <button type="button" onclick="sendSuggestion('What are possible side effects of medicines?')">
+                Possible side effects?
+            </button>
+            <button type="button" onclick="sendSuggestion('Can medicines interact with each other?')">
+                Medicine interactions?
+            </button>
+            <button type="button" onclick="sendSuggestion('Give me some general health tips')">
+                General health tips
+            </button>
+        </div>
+    </div>
+    <div class="chat-input">
+        <textarea
+    id="aiQuestion"
+    placeholder=" Type your question..."
+    rows="1"
+    onkeydown="if(event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage(); }"
+></textarea>
+        <button type="button" onclick="sendMessage()">➤</button>
+    </div>
+</section>
+        </div>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<script src="{{ url_for('static', filename='js/back.js') }}"></script>
+</body>
+</html>

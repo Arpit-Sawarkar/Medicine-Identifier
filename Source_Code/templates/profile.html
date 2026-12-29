@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Profile Page */
+        .profile-card {
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+        .profile-heading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .profile-icon {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: #e5efff;
+            color: #2463c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+        }
+        .profile-heading h2 {
+            color: #123c69;
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+        .profile-heading p {
+            color: #718096;
+            font-size: 14px;
+        }
+        .profile-details {
+    width: fit-content;
+    margin: 0 auto;
+    border-top: 1px solid #e6edf7;
+}
+.profile-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 5px;
+    border-bottom: 1px solid #e6edf7;
+}
+.profile-row label,
+.profile-row p {
+    margin: 0;
+    width: auto;
+    white-space: nowrap;
+}
+.profile-row label {
+    color: #718096;
+    font-size: 16px;
+}
+.profile-row p {
+    color: #243b5a;
+    font-size: 17px;
+    font-weight: 600;
+}
+        /* Profile Buttons */
+
+        .profile-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .profile-home-button,
+        .profile-logout-button {
+            display: inline-block;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .profile-home-button {
+            background: #075bb9;
+            color: white;
+        }
+        .profile-home-button:hover {
+            background: #003f89;
+        }
+        .profile-logout-button {
+            background: #fff0f0;
+            color: #d93636;
+            border: 1px solid #ffd6d6;
+        }
+        .profile-logout-button:hover {
+            background: #ffe0e0;
+        }
+        @media (max-width: 650px) {
+            .profile-row {
+                gap: 10px;
+            }
+            .profile-row label,
+            .profile-row p {
+                font-size: 13px;
+            }
+            .profile-icon {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #e5efff;
+    color: #2463c7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+}
+            .profile-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>✚</h1>
+            <h2>Medicine <br><em>Identifier</em></h2>
+            <p>Scan • Search • Know</p>
+        </div>
+        <nav class="navigation">
+    <a href="/"><span>🏠</span> Home</a>
+    <a href="/history"><span>🕘</span> <b class="d-only">Search </b>History</a>
+    <a href="/profile" class="active"><span>👤</span> Profile</a>
+    <a href="/about"><span>ℹ️</span> About</a>
+</nav>
+        <div class="sidebar-footer">
+            <div class="health-icon">
+                <svg viewBox="0 0 100 100"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 85 C40 75 10 53 10 32 C10 8 40 5 50 28 C60 5 90 8 90 32 C90 53 60 75 50 85Z"
+                          fill="#d9f0ff"/>
+                    <path d="M15 48 H35 L44 32 L55 65 L65 45 H85"
+                          stroke="#0756b5"
+                          stroke-width="5"
+                          fill="none"
+                          stroke-linecap="round"/>
+                </svg>
+            </div>
+            <p>Your Health<br>Our Priority</p>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="user-profile">
+                👤 {{ session.get('user_name') }}
+            </div>
+        </header>
+        <section class="welcome-banner">
+            <div class="welcome-text">
+                <h1>My Profile</h1>
+                <h2>Personal Information</h2>
+                <p>View your account details.</p>
+            </div>
+            <div class="banner-icon">
+                <h1>👤</h1>
+            </div>
+        </section>
+        <!-- Profile Information -->
+        <section class="medicine-card profile-card">
+            <div class="profile-heading">
+                <div class="profile-icon">
+                    👤
+                </div>
+                <div>
+                    <h2>{{ user[0] }}</h2>
+                    <p>Your Personal Account</p>
+                </div>
+            </div>
+            <div class="profile-details">
+                <div class="profile-row">
+                    <label>Full Name : </label>
+                    <p>{{ user[0] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>Age : </label>
+                    <p>{{ user[1] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>Mobile Number : </label>
+                    <p>{{ user[2] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>Email Address : </label>
+                    <p>{{ user[6] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>City : </label>
+                    <p>{{ user[3] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>State : </label>
+                    <p>{{ user[4] }}</p>
+                </div>
+                <div class="profile-row">
+                    <label>Country : </label>
+                    <p>{{ user[5] }}</p>
+                </div>
+            </div>
+            <!-- Buttons -->
+            <div class="profile-buttons">
+                <a href="/" class="profile-home-button">
+                    ← Back to Home</a>
+                <a href="/logout" class="profile-logout-button">
+                    Logout
+                </a>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/back.js') }}"></script>
+</body>
+</html>

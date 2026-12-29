@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .verify-page {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background: #f4f7fc;
+        }
+        .verify-card {
+            width: 100%;
+            max-width: 430px;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .verify-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+        .verify-card h2 {
+            color: #173b68;
+            margin-bottom: 12px;
+        }
+        .verify-card p {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+        .verify-card input {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccd6e3;
+            border-radius: 8px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .verify-card input:focus {
+            border-color: #2878d0;
+        }
+        .verify-card button {
+            width: 100%;
+            padding: 14px;
+            background: #2878d0;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .verify-card button:hover {
+            background: #175ca8;
+        }
+        .verify-message {
+            color: #d32f2f !important;
+            margin-bottom: 15px !important;
+        }
+        .verify-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2878d0;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="verify-page">
+        <div class="verify-card">
+            <div class="verify-icon">✉️</div>
+            <h2>Verify Your Email</h2>
+            <p>
+                We have sent a 6-digit OTP to your registered email.
+                Please enter it below.
+            </p>
+            {% if message %}
+                <p class="verify-message">{{ message }}</p>
+            {% endif %}
+            <form action="/verify-otp" method="POST">
+                <input
+                    type="text"
+                    name="otp"
+                    placeholder="------"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required>
+                <button type="submit">Verify OTP</button>
+            </form>
+            <a href="/forgot-password" class="verify-back">
+                ← Back
+            </a>
+        </div>
+    </div>
+</body>
+</html>

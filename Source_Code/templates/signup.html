@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Medicine Identifier</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+<div class="auth-container">
+    <!-- HEADER -->
+    <div class="auth-header">
+        <div class="auth-logo">✚</div>
+        <h1>Medicine Identifier</h1>
+        <p>Create your account to get started</p>
+    </div>
+    <!-- SIGNUP FORM -->
+    <form class="auth-form" action="/signup" method="POST">
+        <h2>Create Account</h2>
+        <p class="form-subtitle">
+            Please enter your personal details
+        </p>
+        <div class="form-grid">
+            <!-- FULL NAME -->
+            <div class="form-group full-width">
+                <label>Full Name</label>
+                <input type="text"
+                       name="full_name"
+                       placeholder="Enter your full name"
+                       required></div>
+            <!-- AGE -->
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number"
+                       name="age"
+                       placeholder="Enter your age"
+                       min="1"
+                       max="120"
+                       required></div>
+            <!-- MOBILE -->
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel"
+                       name="mobile"
+                       placeholder="Enter mobile number"
+                       required></div>
+            <!-- CITY -->
+            <div class="form-group">
+                <label>City</label>
+                <input type="text"
+                       name="city"
+                       placeholder="Enter your city"
+                       required></div>
+            <!-- COUNTRY -->
+            <div class="form-group">
+                <label>Country</label>
+                <select name="country" id="country" required>
+                    <option value="">Select Country</option>
+                    <option value="India">India</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Australia">Australia</option>
+                    <option value="UAE">United Arab Emirates</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <!-- INDIA STATE DROPDOWN -->
+            <div class="form-group"
+                 id="indiaStateGroup"
+                 style="display: none;">
+                <label>State / Union Territory</label>
+                <select name="state" id="indiaState">
+                    <option value="">Select State</option>
+                </select>
+            </div>
+            <!-- OTHER COUNTRY STATE -->
+            <div class="form-group"
+                 id="otherStateGroup"
+                 style="display: none;">
+                <label>State / Province</label>
+                <input type="text" name="other_state" id="otherState" placeholder="Enter your state or province">
+            </div>
+            <!-- EMAIL -->
+            <div class="form-group full-width">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email address" required>
+            </div>
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Create password" required>
+            </div>
+            <!-- CONFIRM PASSWORD -->
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" placeholder="Confirm password" required>
+            </div>
+        </div>
+        <!-- SUBMIT BUTTON -->
+        <button type="submit" class="auth-button">
+            Create Account</button>
+        <!-- LOGIN LINK -->
+        <p class="auth-switch">
+            Already have an account?
+            <a href="/login">Login</a></p></form>
+    {% if message %}
+<script>
+    alert({{ message | tojson }});
+</script>
+{% endif %}
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
