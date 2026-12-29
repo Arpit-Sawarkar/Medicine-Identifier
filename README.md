@@ -11,7 +11,6 @@ Medicine Identifier provides a simple platform to access medicine-related inform
 The application also integrates AI-powered assistance, multilingual support, user authentication, and search history to improve the overall user experience.
 
 ## 🛠️ Technologies & Tools Used
-
 | Category | Technologies / Tools |
 |---|---|
 | Programming Language | Python |
@@ -25,4 +24,74 @@ The application also integrates AI-powered assistance, multilingual support, use
 | Version Control | Git |
 | Code Hosting | GitHub |
 
+## ✨ Key Features
+- Medicine Search by Name and Active Ingredients
+- Detailed Medicine Information
+- Image-Based Medicine Identification
+- AI-Powered Medicine Details
+- AI Health Assistant
+- English, Hindi and Marathi Language Support
+- User Authentication and Email Verification
+- Medicine Search History
+- User Profile Management
+
+## 📁 Project Structure
+```text
+Medicine-Identifier/
+│
+├── .gitignore
+├── LICENSE
+├── Photos/
+├── README.md
+│
+└── Source_Code/
+    ├── app.py
+    ├── build_db.py
+    ├── database.py
+    ├── requirements.txt
+    ├── setup_history.py
+    │
+    ├── services/
+    │   ├── ai_assistant.py
+    │   ├── email_service.py
+    │   ├── gemini_helper.py
+    │   ├── medicine_ai.py
+    │   ├── medicine_api.py
+    │   ├── photo_reader.py
+    │   └── translator.py
+    │
+    ├── static/
+    │   ├── css/
+    │   │   └── style.css
+    │   │
+    │   ├── forms/
+    │   │   ├── Drops.png
+    │   │   ├── capsule.png
+    │   │   ├── cream.png
+    │   │   ├── default.png
+    │   │   ├── injection.png
+    │   │   ├── syrup.png
+    │   │   └── tablet.png
+    │   │
+    │   ├── js/
+    │   │   ├── back.js
+    │   │   └── script.js
+    │   │
+    │   ├── uploads/
+    │   │   ├── Medicine_image.png
+    │   │   └── banner.png
+    │   │
+    │   └── favicon.svg
+    │
+    └── templates/
+        ├── about.html
+        ├── forget_password.html
+        ├── history.html
+        ├── index.html
+        ├── login.html
+        ├── profile.html
+        ├── reset_password.html
+        ├── signup.html
+        └── verify_otp.html
+```
 
