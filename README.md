@@ -121,6 +121,7 @@ pip install -r requirements.txt
 ```
 **6. Configure Environment Variables**
 Create a `.env` file in the `Source_Code` directory and add the required application configuration and API credentials.
+
 **7. Run the Application**
 ```bash
 python app.py
