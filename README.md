@@ -44,8 +44,12 @@ Medicine-Identifier/
 │
 ├── .gitignore
 ├── LICENSE
-├── Photos/
 ├── README.md
+├── Photos/
+│   ├── Laptop_1.jpeg
+│   ├── Laptop_2.jpeg
+│   ├── Mobile_1.jpeg
+│   └── Mobile_2.jpeg
 │
 └── Source_Code/
     ├── app.py
@@ -163,7 +167,7 @@ The live version of Medicine Identifier will be available here:
   width="26" height="26" alt="Logo" align="absmiddle">
 <a href="#" style="font-size: 24px;">Visit Medicine Identifier</a>
 
-## 📸 Screenshots
+## 📸 Application Screenshots
 
 ![1](Photos/Laptop_1.jpeg)
 
