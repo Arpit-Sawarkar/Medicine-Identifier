@@ -131,4 +131,34 @@ Open the following URL in your browser:
 http://127.0.0.1:5000/
 ```
 
+## 🗄️ Database Setup
+
+Medicine Identifier uses two databases:
+
+- **MySQL:** Stores user accounts, medicine search history and AI assistant history.
+- **SQLite:** Stores the Indian Medicine Dataset containing 195,605 medicine records.
+
+**MySQL Database Creation:**
+
+```sql
+CREATE DATABASE medicine_identifier;
+```
+
+**Note:** The SQLite database file is not included in the GitHub repository due to its large size. Database credentials should be configured securely using the `.env` file.
+
+## 🔐 Security & Privacy
+- Passwords are stored securely using password hashing.
+- Email verification through OTP.
+- Sensitive credentials are managed using environment variables (`.env`).
+- `.env` and database files are excluded from GitHub using `.gitignore`.
+- User authentication and session management.
+
+## 🌐 Live Website
+The live version of Medicine Identifier will be available here:
+
+[Visit Medicine Identifier](#)
+
+## 📸 Screenshots
+
+
 
