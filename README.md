@@ -161,8 +161,7 @@ The live version of Medicine Identifier will be available here:
 
 <img src="Source_Code/static/favicon.svg"
      width="26" height="26" alt="Logo" align="absmiddle">
-&nbsp;
-<a href="#" style="font-size: 20px;">Visit Medicine Identifier</a>
+<a href="#" style="font-size: 22px;">Visit Medicine Identifier</a>
 
 ## 📸 Screenshots
 
