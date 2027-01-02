@@ -211,13 +211,12 @@ def signup():
                 (full_name, age, mobile, city, state, country,
                  email, password_hash)
                 VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-            """, (
-                full_name, age, mobile, city, state, country,
-                email, hashed_password
-            ))
-            connection.commit()
+                RETURNING user_id """, 
+                ( full_name, age, mobile, city, state, country,
+                 email, hashed_password ))
             # Get newly created user ID
-            new_user_id = cursor.lastrowid
+            new_user_id = cursor.fetchone()[0]
+            connection.commit()
             # Create login session
             session["user_id"] = new_user_id
             session["user_name"] = full_name
