@@ -14,6 +14,7 @@ from flask import (Flask, render_template, request,session, redirect, url_for)
 from dotenv import load_dotenv
 from werkzeug.security import (generate_password_hash,check_password_hash)
 from database import get_db_connection
+from setup_tables import setup_tables
 from services.email_service import send_otp_email
 # Load .env file
 BASE_DIR = Path(__file__).resolve().parent
@@ -636,6 +637,8 @@ def delete_history():
         return {"success": False}
     finally:
         connection.close()
+# Setup PostgreSQL tables
+setup_tables()
 # Run Application
 if __name__ == "__main__":
     flask.cli.show_server_banner = lambda *args: None
